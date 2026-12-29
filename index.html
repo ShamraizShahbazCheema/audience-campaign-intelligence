@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audience &amp; Campaign Intelligence</title>
+<style>
+:root{--bg:#f6f4f1;--card:#fff;--ink:#1f1d2b;--soft:#625f70;--line:#dedae0;--main:#7a2454;--tint:#f4e6ee;--bar:#9c3a70;--warn:#8a4b00;--warnbg:#fdf1dc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Naskh Arabic",sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header.wrap{padding-top:28px;padding-bottom:12px}
+h1{font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.2;margin:0 0 6px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:1.3rem;line-height:1.3;margin:0 0 4px}
+h3{font-size:1rem;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:68ch}.soft{color:var(--soft)}.small{font-size:.875rem}
+.note{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:9px 12px;font-size:.9rem;margin:10px 0 0;max-width:none}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;padding:12px 0}
+label{display:block;font-size:.85rem;color:var(--soft)}
+select,input{font:inherit;color:var(--ink);background:#fff;border:1px solid #aaa5b0;border-radius:8px;padding:9px 10px;min-height:44px}
+select{display:block;margin-top:3px;min-width:140px}
+#size{margin:0 0 10px auto}
+nav{position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{font:inherit;font-weight:600;font-size:.94rem;color:var(--soft);background:none;border:0;border-bottom:3px solid transparent;padding:12px;min-height:46px;white-space:nowrap;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--main);border-color:var(--main)}
+:focus-visible{outline:3px solid #2a78d6;outline-offset:-2px;border-radius:6px}
+main.wrap{padding-top:22px;padding-bottom:40px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+.row{display:grid;grid-template-columns:minmax(118px,185px) 1fr 52px;gap:10px;align-items:center;padding:5px 0;font-size:.94rem}
+.track{height:18px;position:relative}.fill{height:100%;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px}
+.mark{position:absolute;top:-6px;bottom:-6px;border-left:2px dashed var(--ink)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th{font-weight:600;color:var(--soft);text-align:left;vertical-align:bottom}
+th,td{padding:8px;border-bottom:1px solid var(--line)}
+td.num,th.num{text-align:right;white-space:nowrap}
+.heat td{text-align:center;border:2px solid #fff;padding:7px 5px}.heat th{font-size:.78rem}
+.tag{display:inline-block;background:var(--tint);color:var(--main);border-radius:6px;padding:2px 8px;font-size:.84rem;font-weight:600}
+.flag{padding:12px 0;border-bottom:1px solid var(--line)}.flag:last-child{border:0}
+.flag p{margin:4px 0 0}
+dl{display:grid;grid-template-columns:84px 1fr;gap:6px 12px;margin:10px 0 0;font-size:.95rem}
+dt{color:var(--soft)}dd{margin:0;max-width:66ch}
+.try{display:flex;gap:8px;flex-wrap:wrap}.try input{flex:1 1 220px}
+.go{font:inherit;font-weight:600;background:var(--main);color:#fff;border:0;border-radius:8px;padding:9px 18px;min-height:44px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.chips button{font:inherit;font-size:.88rem;background:#fff;color:var(--ink);border:1px solid #aaa5b0;border-radius:18px;padding:7px 13px;min-height:38px;cursor:pointer}
+.said{display:inline-block;margin:0 6px 6px 0;padding:5px 10px;border-radius:8px;background:#f1eff3;font-size:.9rem}
+#answer{min-height:58px;margin-top:14px}#answer b{font-size:1.15rem;color:var(--main)}
+footer.wrap{border-top:1px solid var(--line);padding-top:18px;padding-bottom:40px}a{color:var(--main)}
+@media(max-width:560px){.panel{padding:16px 14px}.row{grid-template-columns:104px 1fr 46px;font-size:.88rem}#size{margin-left:0}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:9px}.controls>label{flex:1}select{width:100%;min-width:0}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Pakistan Social Audience &amp; Campaign Intelligence Engine</h1>
+  <p class="soft">Turns posts and comments about women's lawn suits into marketing decisions.</p>
+  <p class="note"><strong>Simulated data.</strong> Brand A, B and C are invented. No real brand, post or person is shown.</p>
+  <div class="controls">
+    <label>Brand<select id="brand"><option>All</option><option>Brand A</option><option>Brand B</option><option>Brand C</option></select></label>
+    <label>Platform<select id="platform"><option>All</option><option>Instagram</option><option>TikTok</option><option>Facebook</option></select></label>
+    <p id="size" class="soft small" aria-live="polite"></p>
+  </div>
+</header>
+<nav><div class="wrap tabs" role="tablist" aria-label="Marketing questions"></div></nav>
+<main class="wrap" id="main" role="tabpanel" tabindex="-1"></main>
+<footer class="wrap small soft">Project 3, Big Data Analytics. Shamraiz Shahbaz Cheema (F2023376245). <a href="https://github.com/ShamraizShahbazCheema/audience-campaign-intelligence">Code and data on GitHub</a></footer>
+<script src="app_data.js"></script>
+<script>
+const A=window.APP,$=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const n0=v=>v==null?'Not public':v.toLocaleString('en-US');
+const bars=(rows,max,fmt,mark)=>rows.map(([k,v])=>`<div class="row"><span>${esc(k)}</span><div class="track"><div class="fill" style="width:${100*v/max}%"></div>${mark?`<i class="mark" style="left:${100*mark/max}%"></i>`:''}</div><span class="num">${fmt(v)}</span></div>`).join('');
+const SEG={"Discount-focused":"Send codes and bundles to them, not to everyone.","Delivery-concerned":"Show delivery days and charges in the post. Answer late orders the same day.","Ready to buy":"Reply fast with price, stock and an order link.","Quality and fit checkers":"Post fabric close-ups, a size chart and washing advice.","Fans":"Thank them, and invite them to share their own photos."};
+
+function content(v){const c=v.content,m=Math.max(...c.map(r=>r[2]),1);
+ return `<section class="panel"><h2>Which content attracts attention?</h2><p>${esc(c[0][0])} posts get the most attention here, and ${esc(c.at(-1)[0])} posts the least.</p>${bars(c.map(r=>[r[0],r[2]]),m,x=>x.toFixed(2),1)}
+ <p class="soft small" style="margin-top:12px">Attention score: likes + comments compared with a normal post of the same brand and platform. The dashed line, 1.0, is normal.</p>
+ <h3>Typical post (median)</h3><div class="scroll"><table><tr><th>Content<th class="num">Posts<th class="num">Likes<th class="num">Comments<th class="num">Shares<th class="num">Views</tr>${c.map(r=>`<tr><td>${esc(r[0])}${[1,3,4,5,6].map(i=>`<td class="num">${n0(r[i])}`).join('')}</tr>`).join('')}</table></div></section>`}
+
+function needs(v){const s=[...v.needs].sort((a,b)=>b[1]-a[1]),m=s[0][1],k=Object.keys(v.mix);
+ return `<section class="panel"><h2>What does the audience want?</h2><p>The engine groups comments by meaning, across English, Roman Urdu and Urdu.</p>${bars(s,m,x=>x.toFixed(1)+'%')}
+ <p class="soft small" style="margin-top:12px">Languages: ${Object.entries(v.language).map(([a,b])=>`${a} ${b}%`).join(', ')}.</p></section>
+ <section class="panel"><h2>Try a comment</h2><p>Type any customer comment, and the engine will choose a group.</p>
+ <form class="try"><input id="txt" aria-label="Customer comment" autocomplete="off" dir="auto" placeholder="Delivery kitne din mein hogi?"><button class="go">Group it</button></form>
+ <div class="chips">${["Price please?","Is this available in Karachi?","Price bohat zyada hai.","Ordered last week, still waiting.","قیمت کیا ہے"].map(t=>`<button type="button" dir="auto">${t}</button>`).join('')}</div><div id="answer" aria-live="polite"></div></section>
+ <section class="panel"><h2>What people ask on each content type</h2><p class="soft small">Percent of comments. Darker means more.</p><div class="scroll"><table class="heat"><tr><th>${A.order.map(o=>`<th>${esc(o)}`).join('')}</tr>${k.map(c=>`<tr><th scope="row">${esc(c)}${v.mix[c].map(x=>{const a=Math.min(x/28,1);return `<td style="background:rgba(122,36,84,${a.toFixed(2)});color:${a>.5?'#fff':'inherit'}">${x.toFixed(0)}`}).join('')}</tr>`).join('')}</table></div>
+ <h3>Example comments</h3><label>Group<select id="ex">${A.order.map(o=>`<option>${esc(o)}</option>`).join('')}</select></label><div id="exs" style="margin-top:12px"></div></section>`}
+
+function unusual(v){const u=v.unusual,c={};u.forEach(r=>c[r[4]]=(c[r[4]]||0)+1);
+ return `<section class="panel"><h2>Which patterns are unusual?</h2><p>${u.length} of ${n0(v.posts)} posts differ strongly from similar posts. A flag means "look at this". It does not prove that something is wrong.</p>
+ ${u.length?`<label>Pattern<select id="pat"><option value="">All (${u.length})</option>${Object.entries(c).map(([k,n])=>`<option value="${esc(k)}">${esc(k)} (${n})</option>`).join('')}</select></label>`:''}<div id="flags" style="margin-top:8px"></div></section>`}
+
+function people(v){const t=v.segments.reduce((a,b)=>a+b[1],0);
+ return `<section class="panel"><h2>Which audience needs should the brand address?</h2><p>People are grouped by what they usually ask. Only people with at least 4 comments are included (${n0(t)} here).</p>${bars(v.segments.map(([k,n])=>[k,100*n/t]),100*v.segments[0][1]/t,x=>x.toFixed(0)+'%')}</section>`+
+ v.segments.map(([k])=>{const top=A.order.map((o,i)=>[o,A.profile[k][i]]).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ return `<section class="panel"><h2>${esc(k)}</h2><p class="soft">Mostly comments on: ${top.map(x=>`${esc(x[0].toLowerCase())} (${x[1]}%)`).join(', ')}.</p><p style="margin:0">${SEG[k]}</p></section>`}).join('')}
+
+function actions(v){return `<h2>What should the marketing team do next?</h2><p class="soft">Each step is based on the brand and platform chosen above.</p>`+v.actions.map(a=>`<section class="panel"><span class="tag">${esc(a.area)}</span><h2 style="margin-top:8px">${esc(a.title)}</h2><dl><dt>Evidence<dd>${esc(a.evidence)}<dt>Action<dd>${esc(a.action)}<dt>${a.area==='Investigate'?'Record':'Test'}<dd>${esc(a.test)}</dl></section>`).join('')}
+
+/* The same steps as the Python engine: clean words, TF-IDF, nearest K-means centre */
+const M=A.model,STOP=new Set(M.stop),IDX=new Map(M.words.map((w,i)=>[w,i]));
+function tokens(t){t=t.toLowerCase().replace(/(?<![\p{L}\p{N}_])(?:kitn[ey] k[aiy]|ktne k[aiy]|how much)(?![\p{L}\p{N}_])|کتنے کا/gu,' howmuch ');
+ let o=(t.match(/[\p{L}\p{N}]+/gu)||[]).map(w=>Object.hasOwn(M.map,w)?M.map[w]:w);
+ if(o.includes('price')&&o.includes('high'))o=o.filter(w=>w!=='high').map(w=>w==='price'?'expensive':w);
+ return o.filter(w=>!STOP.has(w)&&[...w].length>1)}
+function predict(t){const x=new Map();for(const w of tokens(t)){const i=IDX.get(w);if(i!=null)x.set(i,(x.get(i)||0)+M.idf[i])}
+ if(!x.size)return M.unclear;const len=Math.hypot(...x.values());let best=0,low=Infinity;
+ M.centres.forEach((c,k)=>{let d=0,s=0;for(const v of c)s+=v*v;for(const [i,v] of x)d+=c[i]*v/len;const q=s-2*d;if(q<low){low=q;best=k}});return M.need[best]}
+window.predict=predict;
+
+const TABS=[['Content',content],['Audience needs',needs],['Unusual posts',unusual],['Audience groups',people],['Next steps',actions]];let cur=0;
+const view=()=>A.views[$('#brand').value+'|'+$('#platform').value];
+function draw(){const v=view();$('#size').textContent=`${n0(v.posts)} posts, ${n0(v.comments)} comments`;
+ document.querySelectorAll('.tabs button').forEach((b,i)=>{b.setAttribute('aria-selected',i===cur);b.tabIndex=i===cur?0:-1});
+ $('#main').innerHTML=TABS[cur][1](v);
+ if(cur===1){const say=()=>{const t=$('#txt').value.trim();if(!t)return;const p=predict(t);$('#answer').innerHTML=`<b>${esc(p)}</b><br><span class="soft small">${p===M.unclear?'The engine does not know enough of these words to choose a group.':'The engine can be wrong. It got 65% of a fresh hand-written test right.'}</span>`};
+  $('.try').onsubmit=e=>{e.preventDefault();if(!$('#txt').value.trim())$('#txt').value=$('#txt').placeholder;say()};
+  document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{$('#txt').value=b.textContent;say()});
+  const ex=()=>$('#exs').innerHTML=A.examples[$('#ex').value].map(t=>`<span class="said" dir="auto">${esc(t)}</span>`).join('');$('#ex').onchange=ex;ex()}
+ if(cur===2){const f=()=>{const k=$('#pat')?.value||'';$('#flags').innerHTML=v.unusual.filter(r=>!k||r[4]===k).map(r=>`<div class="flag"><strong>${r[0]}</strong> <span class="tag">${esc(r[4])}</span><p>${esc(r[5])}</p><p class="soft small">${r[1]}, ${r[2]}, ${r[3]}</p></div>`).join('')};if($('#pat'))$('#pat').onchange=f;f()}}
+const T=$('.tabs');T.innerHTML=TABS.map(t=>`<button role="tab" aria-controls="main">${t[0]}</button>`).join('');
+const go=i=>{cur=i;draw();T.children[i].scrollIntoView({inline:'center',block:'nearest'});const y=$('nav').offsetTop;if(scrollY>y)scrollTo(0,y)};
+[...T.children].forEach((b,i)=>b.onclick=()=>go(i));
+T.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){go((cur+d+TABS.length)%TABS.length);T.children[cur].focus()}};
+$('#brand').onchange=$('#platform').onchange=draw;draw();
+</script>
+</body>
+</html>

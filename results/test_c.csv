@@ -1,0 +1,41 @@
+comment,correct,engine,right
+Bhabhi price to likh diya karein,Price question,Price question,True
+How much for two suits,Price question,Price question,True
+Kya rate chal raha hai iska,Price question,Price question,True
+Total kitna banega dupatta ke sath,Price question,Fabric quality,False
+Budget se bahar hai,Too expensive,General or unclear,False
+Same cheez Ichra mein 2500 ki hai,Too expensive,General or unclear,False
+Ye to bohat hi mehnga ho gaya,Too expensive,Too expensive,True
+9 thousand for lawn? seriously,Too expensive,General or unclear,False
+Students ke liye koi discount?,Discount,Discount,True
+12.12 sale start ho gayi?,Discount,Discount,True
+Buy 2 get 1 wala offer laga dein,Discount,Wants to order,False
+Voucher apply nahi ho raha,Discount,Discount,True
+Sialkot tak kitne din lagte hain,Delivery question,Delivery question,True
+Same day delivery Lahore mein?,Delivery question,Delivery question,True
+Do you send parcels to UK,Delivery question,Wants to order,False
+Free shipping kitne order pe hai,Delivery question,Delivery question,True
+Three weeks and no parcel,Late order,Late order,True
+"Order cancel kar dein, bohat late ho gaya",Late order,Late order,True
+Rider aya hi nahi aur status delivered dikha raha hai,Late order,Delivery question,False
+Kisi ne reply nahi kiya mere order ka,Late order,Late order,True
+Pink wala available hai?,Availability,Availability,True
+Kab tak stock aye ga,Availability,Late order,False
+"Online khatam hai, store pe mil jaye ga?",Availability,General or unclear,False
+Is this article still there,Availability,Late order,False
+Small size reh gaya hai?,Size and stitching,Size and stitching,True
+Trouser ki length bata dein,Size and stitching,Size and stitching,True
+Can you stitch it as well,Size and stitching,General or unclear,False
+Healthy ladies ke liye size hai?,Size and stitching,Size and stitching,True
+Asli lawn hai ya mix,Fabric quality,General or unclear,False
+Quality pehle jaisi nahi rahi,Fabric quality,Fabric quality,True
+Will it shrink after wash,Fabric quality,Fabric quality,True
+Dupatta kis cheez ka hai,Fabric quality,Fabric quality,True
+Haye kitna pyara hai,Praise,Praise,True
+Obsessed with this print,Praise,General or unclear,False
+Colour combination is lovely,Praise,Praise,True
+Wah kya design hai,Praise,Praise,True
+Mujhe black wala chahiye,Wants to order,Wants to order,True
+Whatsapp number dein order karna hai,Wants to order,Wants to order,True
+Where do I place the order,Wants to order,Wants to order,True
+Ek mere liye rakh dein,Wants to order,General or unclear,False

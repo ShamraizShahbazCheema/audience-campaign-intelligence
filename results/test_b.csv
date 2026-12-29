@@ -1,0 +1,49 @@
+comment,correct,engine,right
+Price please?,Price question,Price question,True
+Is this available in Karachi?,Availability,Availability,True
+Very beautiful dress!,Praise,Praise,True
+Price bohat zyada hai.,Too expensive,Too expensive,True
+Delivery kitne din mein hogi?,Delivery question,Delivery question,True
+Any discount on this suit?,Discount,Discount,True
+"Ordered last week, still waiting.",Late order,Late order,True
+Inbox me details send kar dein.,Wants to order,Wants to order,True
+PP,Price question,General or unclear,False
+Kindly tell me the price of the blue one,Price question,Price question,True
+yeh wala kitne ka milega,Price question,Price question,True
+Price inbox karein,Price question,Wants to order,False
+Rs?,Price question,Price question,True
+"pechle saal to 4000 ka tha ab 9000, hadd hai",Too expensive,General or unclear,False
+"Loot macha rakhi hai, itna mehnga lawn",Too expensive,Too expensive,True
+Bhai kidney bechni paray gi is ke liye,Too expensive,General or unclear,False
+Way too costly for unstitched lawn,Too expensive,Size and stitching,False
+11.11 pe kitna off hoga?,Discount,Discount,True
+Is code still working?,Discount,Discount,True
+Flat 50 wali sale khatam ho gayi kya,Discount,Discount,True
+Koi bundle offer bhi hai?,Discount,Discount,True
+Do you ship to Dubai?,Delivery question,Delivery question,True
+Gilgit mein delivery ho jati hai?,Delivery question,Delivery question,True
+COD available?,Delivery question,Delivery question,True
+Eid se pehle mil jaye ga agar aaj order karun?,Delivery question,Wants to order,False
+"10 din ho gaye, tracking bhi update nahi ho rahi",Late order,Delivery question,False
+"Worst service, nobody answers the phone",Late order,Late order,True
+Mera order number 4521 kab aye ga? Paisay bhi de diye,Late order,Wants to order,False
+"Refund my money, parcel never came",Late order,Late order,True
+Is the green colour back in stock?,Availability,General or unclear,False
+Sold out itni jaldi?,Availability,Availability,True
+Packages Mall outlet pe mil jaye ga?,Availability,General or unclear,False
+Restock kar dein please,Availability,Availability,True
+Medium ka chest kitna hai,Size and stitching,Size and stitching,True
+Shirt ki length kya hogi,Size and stitching,Size and stitching,True
+Sila hua mil sakta hai?,Size and stitching,Size and stitching,True
+XL me hai?,Size and stitching,Size and stitching,True
+Garmi mein pehen sakte hain ya mota kapra hai,Fabric quality,Fabric quality,True
+Colour bleed to nahi karega dhulai pe,Fabric quality,Fabric quality,True
+Is it cotton or cambric,Fabric quality,Fabric quality,True
+Stuff acha hai iska?,Fabric quality,General or unclear,False
+Uff ye colour,Praise,Praise,True
+"Masha Allah, looks so elegant",Praise,Praise,True
+Dil le gaya ye design,Praise,Praise,True
+Best collection this year,Praise,Praise,True
+"I'll take two, how do I pay",Wants to order,Wants to order,True
+Book karna hai mujhe,Wants to order,Wants to order,True
+"DM sent, please reply with order details",Wants to order,Wants to order,True
